@@ -2,6 +2,7 @@ package de.nvclas.phase.registries;
 
 import de.nvclas.phase.Phase;
 import de.nvclas.phase.content.blocks.PulsingGrassBlock;
+import de.nvclas.phase.registries.fluids.PhaseFluids;
 import lombok.experimental.UtilityClass;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -9,7 +10,6 @@ import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
-import de.nvclas.phase.registries.fluids.PhaseFluids;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -54,7 +54,7 @@ public class PhaseBlocks {
                     .strength(1.0F)));
 
     // Fluid block: has no BlockItem, the player gets the fluid via the bucket item instead.
-    public static final DeferredBlock<LiquidBlock> LIQUID_TIME = registerNoItem("liquid_time",
+    public static final DeferredBlock<LiquidBlock> LIQUID_TIME = BLOCKS.register("liquid_time",
             () -> new LiquidBlock(PhaseFluids.LIQUID_TIME.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)));
 
     /** Registers a block together with a simple BlockItem so it can be held and placed. */
@@ -62,11 +62,6 @@ public class PhaseBlocks {
         DeferredBlock<T> block = BLOCKS.register(name, blockSupplier);
         PhaseItems.ITEMS.registerSimpleBlockItem(block);
         return block;
-    }
-
-    /** Registers a block without an item (e.g. fluid blocks). */
-    private static <T extends Block> DeferredBlock<T> registerNoItem(String name, Supplier<T> blockSupplier) {
-        return BLOCKS.register(name, blockSupplier);
     }
 
     public static void register(IEventBus modEventBus) {

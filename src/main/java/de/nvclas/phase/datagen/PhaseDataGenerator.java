@@ -7,6 +7,7 @@ import de.nvclas.phase.datagen.assets.PhaseEnLanguageProvider;
 import de.nvclas.phase.datagen.assets.PhaseItemModelProvider;
 import de.nvclas.phase.datagen.data.loot.PhaseLootTableProvider;
 import de.nvclas.phase.datagen.data.tags.PhaseBlockTagsProvider;
+import lombok.experimental.UtilityClass;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
@@ -18,10 +19,8 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 import java.util.concurrent.CompletableFuture;
 
 @EventBusSubscriber(modid = Phase.MODID)
-public final class PhaseDataGenerator {
-
-    private PhaseDataGenerator() {
-    }
+@UtilityClass
+public class PhaseDataGenerator {
 
     @SubscribeEvent
     public static void gatherData(GatherDataEvent event) {

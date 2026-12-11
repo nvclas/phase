@@ -2,6 +2,7 @@ package de.nvclas.phase.content.fluids;
 
 import de.nvclas.phase.Phase;
 import de.nvclas.phase.registries.fluids.PhaseFluidTypes;
+import lombok.experimental.UtilityClass;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -24,7 +25,8 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
  * Gameplay effects of Liquid Time. The handlers are registered automatically through {@link EventBusSubscriber}.
  */
 @EventBusSubscriber(modid = Phase.MODID)
-public final class LiquidTimeEvents {
+@UtilityClass
+public class LiquidTimeEvents {
     private static final float MINING_SPEED_MULTIPLIER = 2.0f;
     private static final double MOVEMENT_SPEED_MULTIPLIER = 2.0;
     private static final double SWIM_SPEED_MULTIPLIER = 2.0;
@@ -33,9 +35,6 @@ public final class LiquidTimeEvents {
             ResourceLocation.fromNamespaceAndPath(Phase.MODID, "liquid_time_movement_speed");
     private static final ResourceLocation SWIM_SPEED_ID =
             ResourceLocation.fromNamespaceAndPath(Phase.MODID, "liquid_time_swim_speed");
-
-    private LiquidTimeEvents() {
-    }
 
     @SubscribeEvent
     public static void onBreakSpeed(PlayerEvent.BreakSpeed event) {

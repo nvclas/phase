@@ -30,6 +30,4 @@ public class PhaseBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.NEEDS_DIAMOND_TOOL).add(PhaseBlocks.FRACTURED_STONE.get(), PhaseBlocks.PULSING_GRASS.get(),
                 PhaseBlocks.PULSING_DIRT.get(), PhaseBlocks.FRACTURED_COBBLESTONE.get());
     }
-
-
 }
