@@ -7,7 +7,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -20,19 +19,15 @@ public class PhaseCreativeTabs {
             () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup." + Phase.MODID))
                     .icon(() -> new ItemStack(PhaseItems.UNSTABLE_PHASE.get()))
+                    .displayItems((parameters, output) -> {
+                        output.accept(PhaseItems.UNSTABLE_PHASE.get());
+                        output.accept(PhaseBlocks.FRACTURED_STONE.get());
+                        output.accept(PhaseBlocks.FRACTURED_COBBLESTONE.get());
+                        output.accept(PhaseBlocks.PULSING_GRASS.get());
+                        output.accept(PhaseBlocks.PULSING_DIRT.get());
+                        output.accept(PhaseItems.LIQUID_TIME_BUCKET.get());
+                    })
                     .build());
-
-
-    public static void addToCreativeTabs(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTab() == PHASE.get()) {
-            event.accept(PhaseItems.UNSTABLE_PHASE.get());
-            event.accept(PhaseBlocks.FRACTURED_STONE.get());
-            event.accept(PhaseBlocks.FRACTURED_COBBLESTONE.get());
-            event.accept(PhaseBlocks.PULSING_GRASS.get());
-            event.accept(PhaseBlocks.PULSING_DIRT.get());
-            event.accept(PhaseItems.LIQUID_TIME_BUCKET.get());
-        }
-    }
 
     public static void register(IEventBus modEventBus) {
         CREATIVE_MODE_TABS.register(modEventBus);

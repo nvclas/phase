@@ -3,7 +3,6 @@ package de.nvclas.phase.datagen.assets;
 import de.nvclas.phase.Phase;
 import de.nvclas.phase.registries.PhaseBlocks;
 import de.nvclas.phase.registries.PhaseItems;
-import de.nvclas.phase.registries.fluids.PhaseLiquidBlocks;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 
@@ -26,7 +25,7 @@ public class PhaseEnLanguageProvider extends LanguageProvider {
         addBlock(PhaseBlocks.PULSING_DIRT, "Pulsing Dirt");
 
         // Liquids
-        addBlock(PhaseLiquidBlocks.LIQUID_TIME, "Liquid Time");
+        addBlock(PhaseBlocks.LIQUID_TIME, "Liquid Time");
 
         // Creative Tab
         add("itemGroup." + Phase.MODID, "Phase");

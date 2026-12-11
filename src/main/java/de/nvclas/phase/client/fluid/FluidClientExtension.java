@@ -19,17 +19,17 @@ public class FluidClientExtension implements IClientFluidTypeExtensions {
 
     @Override
     public @NotNull ResourceLocation getStillTexture() {
-        return effect.stillTexture();
+        return effect.textures().still();
     }
 
     @Override
     public @NotNull ResourceLocation getFlowingTexture() {
-        return effect.flowingTexture();
+        return effect.textures().flowing();
     }
 
     @Override
     public @NotNull ResourceLocation getOverlayTexture() {
-        return effect.overlayTexture();
+        return effect.textures().overlay();
     }
 
     @Override
@@ -40,13 +40,13 @@ public class FluidClientExtension implements IClientFluidTypeExtensions {
     @Override
     public @NotNull Vector3f modifyFogColor(@NotNull Camera camera, float partialTick, @NotNull ClientLevel level,
             int renderDistance, float darkenWorldAmount, @NotNull Vector3f fluidFogColor) {
-        return effect.fogColor();
+        return FluidVisionEffectManager.getFogColor(effect, partialTick);
     }
 
     @Override
     public void modifyFogRender(@NotNull Camera camera, FogRenderer.@NotNull FogMode mode, float renderDistance,
             float partialTick, float nearDistance, float farDistance, @NotNull FogShape shape) {
-        RenderSystem.setShaderFogStart(effect.fogStart());
+        RenderSystem.setShaderFogStart(effect.fog().start());
         RenderSystem.setShaderFogEnd(FluidVisionEffectManager.getFogEnd(effect, partialTick));
         RenderSystem.setShaderFogShape(shape);
     }

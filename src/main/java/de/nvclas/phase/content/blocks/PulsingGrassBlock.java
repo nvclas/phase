@@ -15,52 +15,62 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.lighting.LightEngine;
 import org.jetbrains.annotations.NotNull;
 
+/**
+ * Spreading grass block, modelled after vanilla {@code SpreadingSnowyDirtBlock}. Differences: it turns into
+ * Pulsing Dirt when covered, and it spreads only where the light level is low (vanilla grass needs light).
+ */
 public class PulsingGrassBlock extends Block {
+    private static final int MAX_SPREAD_LIGHT = 9;
+    private static final int SPREAD_ATTEMPTS = 4;
 
     public PulsingGrassBlock(BlockBehaviour.Properties properties) {
         super(properties);
     }
 
-    private static boolean canBePulsingGrass(BlockState state, LevelReader levelReader, BlockPos pos) {
-        BlockPos blockpos = pos.above();
-        BlockState blockstate = levelReader.getBlockState(blockpos);
-        if (blockstate.is(Blocks.SNOW) && blockstate.getValue(SnowLayerBlock.LAYERS) == 1) {
+    /** Whether the block above lets enough light through for the grass to survive (otherwise it turns to dirt). */
+    private static boolean isNotSmothered(BlockState state, LevelReader level, BlockPos pos) {
+        BlockPos above = pos.above();
+        BlockState aboveState = level.getBlockState(above);
+
+        // A single snow layer is thin enough not to smother the grass.
+        if (aboveState.is(Blocks.SNOW) && aboveState.getValue(SnowLayerBlock.LAYERS) == 1) {
             return true;
         }
-        if (blockstate.getFluidState().getAmount() == 8) {
+        // A full block of fluid on top smothers it.
+        if (aboveState.getFluidState().getAmount() == 8) {
             return false;
-        } else {
-            int i = LightEngine.getLightBlockInto(levelReader, state, pos, blockstate, blockpos, Direction.UP,
-                    blockstate.getLightBlock(levelReader, blockpos));
-            return i < levelReader.getMaxLightLevel();
         }
+
+        int lightBlocked = LightEngine.getLightBlockInto(level, state, pos, aboveState, above, Direction.UP,
+                aboveState.getLightBlock(level, above));
+        return lightBlocked < level.getMaxLightLevel();
     }
 
-    private static boolean canPropagate(BlockState state, LevelReader level, BlockPos pos) {
-        BlockPos blockpos = pos.above();
-        return canBePulsingGrass(state, level, pos) && !level.getFluidState(blockpos).is(FluidTags.WATER);
+    private static boolean canSpreadTo(BlockState state, LevelReader level, BlockPos pos) {
+        return isNotSmothered(state, level, pos) && !level.getFluidState(pos.above()).is(FluidTags.WATER);
     }
 
     @Override
     protected void randomTick(@NotNull BlockState state, @NotNull ServerLevel level, @NotNull BlockPos pos,
             @NotNull RandomSource random) {
-        if (!canBePulsingGrass(state, level, pos)) {
-            if (!level.isAreaLoaded(pos, 1)) {
-                return;
+        if (!isNotSmothered(state, level, pos)) {
+            // Only change blocks if the surroundings are loaded, otherwise the light check above may be wrong.
+            if (level.isAreaLoaded(pos, 1)) {
+                level.setBlockAndUpdate(pos, PhaseBlocks.PULSING_DIRT.get().defaultBlockState());
             }
-            level.setBlockAndUpdate(pos, PhaseBlocks.PULSING_DIRT.get().defaultBlockState());
             return;
         }
-        if (!level.isAreaLoaded(pos, 3) || level.getMaxLocalRawBrightness(pos.above()) >= 9) {
-            return;
-        }
-        BlockState blockstate = this.defaultBlockState();
 
-        for (int i = 0; i < 4; i++) {
-            BlockPos blockpos = pos.offset(random.nextInt(3) - 1, random.nextInt(5) - 3, random.nextInt(3) - 1);
-            if (level.getBlockState(blockpos).is(PhaseBlocks.PULSING_DIRT) && canPropagate(blockstate, level,
-                    blockpos)) {
-                level.setBlockAndUpdate(blockpos, blockstate);
+        if (!level.isAreaLoaded(pos, 3) || level.getMaxLocalRawBrightness(pos.above()) >= MAX_SPREAD_LIGHT) {
+            return;
+        }
+
+        BlockState grass = this.defaultBlockState();
+        for (int i = 0; i < SPREAD_ATTEMPTS; i++) {
+            // Random target within x/z +-1 and y from -3 to +1, like vanilla.
+            BlockPos target = pos.offset(random.nextInt(3) - 1, random.nextInt(5) - 3, random.nextInt(3) - 1);
+            if (level.getBlockState(target).is(PhaseBlocks.PULSING_DIRT) && canSpreadTo(grass, level, target)) {
+                level.setBlockAndUpdate(target, grass);
             }
         }
     }

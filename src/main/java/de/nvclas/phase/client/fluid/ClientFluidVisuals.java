@@ -14,12 +14,16 @@ import java.util.List;
 
 @UtilityClass
 public class ClientFluidVisuals {
-    private static final FluidVisionEffect LIQUID_TIME = new FluidVisionEffect(PhaseFluidTypes.LIQUID_TIME,
-            PhaseFluids.LIQUID_TIME, PhaseFluids.FLOWING_LIQUID_TIME, 0.9D, 0x35FFFFFF, 0f, 15f, 50f, 20, 80,
-            new Vector3f(200f / 255f, 200f / 255f, 200f / 255f),
-            ResourceLocation.withDefaultNamespace("block/water_still"),
-            ResourceLocation.withDefaultNamespace("block/water_flow"),
-            ResourceLocation.withDefaultNamespace("block/water_overlay"), FastColor.ARGB32.color(200, 255, 255, 255));
+    private static final FluidVisionEffect LIQUID_TIME = new FluidVisionEffect(
+            PhaseFluidTypes.LIQUID_TIME,
+            0.9D,
+            0x35FFFFFF,
+            FastColor.ARGB32.color(200, 255, 255, 255),
+            new FogSettings(0f, 15f, 50f, 20, 80, new Vector3f(200f / 255f, 200f / 255f, 200f / 255f)),
+            new FluidTextures(
+                    ResourceLocation.withDefaultNamespace("block/water_still"),
+                    ResourceLocation.withDefaultNamespace("block/water_flow"),
+                    ResourceLocation.withDefaultNamespace("block/water_overlay")));
 
     private static final List<FluidVisionEffect> EFFECTS = List.of(LIQUID_TIME);
 

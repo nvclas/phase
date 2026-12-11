@@ -1,10 +1,10 @@
 {
-  "item.phase.unstable_phase": "Instabile Phase",
   "block.phase.fractured_cobblestone": "Fragmentierter Bruchstein",
   "block.phase.fractured_stone": "Fragmentierter Stein",
+  "block.phase.liquid_time": "Flüssige Zeit",
   "block.phase.pulsing_dirt": "Pulsierende Erde",
   "block.phase.pulsing_grass": "Pulsierendes Gras",
-  "itemGroup.phase": "Phase",
-  "block.phase.liquid_time": "Flüssige Zeit",
-  "item.phase.liquid_time_bucket": "Flüssige-Zeit-Eimer"
+  "item.phase.liquid_time_bucket": "Flüssige-Zeit-Eimer",
+  "item.phase.unstable_phase": "Instabile Phase",
+  "itemGroup.phase": "Phase"
 }

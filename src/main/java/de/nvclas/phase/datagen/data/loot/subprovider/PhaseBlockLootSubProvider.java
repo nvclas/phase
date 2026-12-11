@@ -5,6 +5,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.LiquidBlock;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Set;
@@ -29,6 +30,8 @@ public class PhaseBlockLootSubProvider extends BlockLootSubProvider {
         return PhaseBlocks.BLOCKS.getEntries()
                 .stream()
                 .map(holder -> holder.getDelegate().value())
+                // Fluid blocks never drop anything, so they must not require a loot table.
+                .filter(block -> !(block instanceof LiquidBlock))
                 .toList();
     }
 }
