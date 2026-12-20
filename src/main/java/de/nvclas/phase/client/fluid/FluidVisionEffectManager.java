@@ -32,16 +32,6 @@ public class FluidVisionEffectManager {
 
     private static final Map<FluidVisionEffect, State> states = new HashMap<>();
 
-    /**
-     * Tick counters of one effect. The previous values are kept so rendering can interpolate between ticks.
-     */
-    private static final class State {
-        private int fogTicks;
-        private int previousFogTicks;
-        private int exposureTicks;
-        private int previousExposureTicks;
-    }
-
     @SubscribeEvent
     public static void onClientTick(ClientTickEvent.Post event) {
         Minecraft minecraft = Minecraft.getInstance();
@@ -145,5 +135,15 @@ public class FluidVisionEffectManager {
                 .stream()
                 .filter(effect -> effect.isCameraIn(camera, minecraft.level))
                 .findFirst();
+    }
+
+    /**
+     * Tick counters of one effect. The previous values are kept so rendering can interpolate between ticks.
+     */
+    private static final class State {
+        private int fogTicks;
+        private int previousFogTicks;
+        private int exposureTicks;
+        private int previousExposureTicks;
     }
 }

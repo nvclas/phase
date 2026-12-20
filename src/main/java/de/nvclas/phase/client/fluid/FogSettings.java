@@ -18,12 +18,16 @@ import org.joml.Vector3f;
 public record FogSettings(float start, float denseEnd, float clearEnd, int delayTicks, int fadeTicks,
                           Vector3f color) {
 
-    /** Ticks after which the fog is fully cleared. */
+    /**
+     * Ticks after which the fog is fully cleared.
+     */
     public int totalTicks() {
         return delayTicks + fadeTicks;
     }
 
-    /** Fog end distance after the camera has been inside the fluid for {@code ticks} ticks. */
+    /**
+     * Fog end distance after the camera has been inside the fluid for {@code ticks} ticks.
+     */
     public float endDistance(float ticks) {
         if (fadeTicks <= 0) {
             return clearEnd;

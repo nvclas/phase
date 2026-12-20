@@ -24,6 +24,22 @@ public class PhaseBlockStateProvider extends BlockStateProvider {
         super(output, Phase.MODID, exFileHelper);
     }
 
+    private static ConfiguredModel[] configuredModels(List<ModelFile> models, BlockModelOptions options) {
+        List<ConfiguredModel> variants = new ArrayList<>();
+        for (ModelFile model : models) {
+            for (int x : options.xRotations) {
+                for (int y : options.yRotations) {
+                    variants.add(ConfiguredModel.builder()
+                            .modelFile(model)
+                            .rotationX(x)
+                            .rotationY(y)
+                            .buildLast());
+                }
+            }
+        }
+        return variants.toArray(ConfiguredModel[]::new);
+    }
+
     @Override
     protected void registerStatesAndModels() {
         // Randomized rotation/mirroring is a cheap way to hide the tiling of a texture.
@@ -68,22 +84,6 @@ public class PhaseBlockStateProvider extends BlockStateProvider {
         simpleBlockItem(block, models.getFirst());
     }
 
-    private static ConfiguredModel[] configuredModels(List<ModelFile> models, BlockModelOptions options) {
-        List<ConfiguredModel> variants = new ArrayList<>();
-        for (ModelFile model : models) {
-            for (int x : options.xRotations) {
-                for (int y : options.yRotations) {
-                    variants.add(ConfiguredModel.builder()
-                            .modelFile(model)
-                            .rotationX(x)
-                            .rotationY(y)
-                            .buildLast());
-                }
-            }
-        }
-        return variants.toArray(ConfiguredModel[]::new);
-    }
-
     private void fluidBlock(Block block) {
         // The fluid is rendered by the fluid renderer; the block model only provides the particle texture.
         ModelFile model = models().getExistingFile(mcLoc("block/water"));
@@ -117,7 +117,9 @@ public class PhaseBlockStateProvider extends BlockStateProvider {
         return BuiltInRegistries.BLOCK.getKey(block).getPath();
     }
 
-    /** Which extra variants to generate for a block: mirrored model and x/y rotations. */
+    /**
+     * Which extra variants to generate for a block: mirrored model and x/y rotations.
+     */
     private static final class BlockModelOptions {
         private int[] xRotations = NO_ROTATION;
         private int[] yRotations = NO_ROTATION;

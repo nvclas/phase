@@ -4,6 +4,7 @@
   "block.phase.liquid_time": "Liquid Time",
   "block.phase.pulsing_dirt": "Pulsing Dirt",
   "block.phase.pulsing_grass": "Pulsing Grass",
+  "dimension.phase.the_phase": "The Phase",
   "item.phase.liquid_time_bucket": "Liquid Time Bucket",
   "item.phase.unstable_phase": "Unstable Phase",
   "itemGroup.phase": "Phase"

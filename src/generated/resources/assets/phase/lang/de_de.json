@@ -4,6 +4,7 @@
   "block.phase.liquid_time": "Flüssige Zeit",
   "block.phase.pulsing_dirt": "Pulsierende Erde",
   "block.phase.pulsing_grass": "Pulsierendes Gras",
+  "dimension.phase.the_phase": "Die Phase",
   "item.phase.liquid_time_bucket": "Flüssige-Zeit-Eimer",
   "item.phase.unstable_phase": "Instabile Phase",
   "itemGroup.phase": "Phase"

@@ -1,7 +1,9 @@
 package de.nvclas.phase;
 
 import de.nvclas.phase.registries.PhaseBlocks;
+import de.nvclas.phase.registries.PhaseChunkGenerators;
 import de.nvclas.phase.registries.PhaseCreativeTabs;
+import de.nvclas.phase.registries.PhaseFeatures;
 import de.nvclas.phase.registries.PhaseItems;
 import de.nvclas.phase.registries.PhaseSounds;
 import de.nvclas.phase.registries.fluids.PhaseFluidTypes;
@@ -22,6 +24,8 @@ public class Phase {
         PhaseBlocks.register(modEventBus);
         PhaseFluids.register(modEventBus);
         PhaseFluidTypes.register(modEventBus);
+        PhaseFeatures.register(modEventBus);
+        PhaseChunkGenerators.register(modEventBus);
         PhaseSounds.register(modEventBus);
         PhaseCreativeTabs.register(modEventBus);
     }

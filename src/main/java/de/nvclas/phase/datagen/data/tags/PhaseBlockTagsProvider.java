@@ -26,6 +26,9 @@ public class PhaseBlockTagsProvider extends BlockTagsProvider {
                 PhaseBlocks.FRACTURED_COBBLESTONE.get());
         tag(BlockTags.MINEABLE_WITH_SHOVEL).add(PhaseBlocks.PULSING_GRASS.get(), PhaseBlocks.PULSING_DIRT.get());
 
+        // Vanilla trees, grass and saplings only grow on blocks in this tag.
+        tag(BlockTags.DIRT).add(PhaseBlocks.PULSING_GRASS.get(), PhaseBlocks.PULSING_DIRT.get());
+
         // Needed tool level
         tag(BlockTags.NEEDS_DIAMOND_TOOL).add(PhaseBlocks.FRACTURED_STONE.get(), PhaseBlocks.PULSING_GRASS.get(),
                 PhaseBlocks.PULSING_DIRT.get(), PhaseBlocks.FRACTURED_COBBLESTONE.get());

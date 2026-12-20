@@ -27,7 +27,9 @@ public class PulsingGrassBlock extends Block {
         super(properties);
     }
 
-    /** Whether the block above lets enough light through for the grass to survive (otherwise it turns to dirt). */
+    /**
+     * Whether the block above lets enough light through for the grass to survive (otherwise it turns to dirt).
+     */
     private static boolean isNotSmothered(BlockState state, LevelReader level, BlockPos pos) {
         BlockPos above = pos.above();
         BlockState aboveState = level.getBlockState(above);

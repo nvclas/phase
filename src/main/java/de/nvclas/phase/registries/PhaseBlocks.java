@@ -57,7 +57,9 @@ public class PhaseBlocks {
     public static final DeferredBlock<LiquidBlock> LIQUID_TIME = BLOCKS.register("liquid_time",
             () -> new LiquidBlock(PhaseFluids.LIQUID_TIME.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)));
 
-    /** Registers a block together with a simple BlockItem so it can be held and placed. */
+    /**
+     * Registers a block together with a simple BlockItem so it can be held and placed.
+     */
     private static <T extends Block> DeferredBlock<T> register(String name, Supplier<T> blockSupplier) {
         DeferredBlock<T> block = BLOCKS.register(name, blockSupplier);
         PhaseItems.ITEMS.registerSimpleBlockItem(block);

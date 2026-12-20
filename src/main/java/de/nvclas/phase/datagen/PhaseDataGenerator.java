@@ -7,6 +7,7 @@ import de.nvclas.phase.datagen.assets.PhaseEnLanguageProvider;
 import de.nvclas.phase.datagen.assets.PhaseItemModelProvider;
 import de.nvclas.phase.datagen.data.loot.PhaseLootTableProvider;
 import de.nvclas.phase.datagen.data.tags.PhaseBlockTagsProvider;
+import de.nvclas.phase.datagen.data.worldgen.PhaseWorldgenProvider;
 import lombok.experimental.UtilityClass;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
@@ -41,5 +42,6 @@ public class PhaseDataGenerator {
         generator.addProvider(includeServer,
                 new PhaseBlockTagsProvider(packOutput, lookupProvider, existingFileHelper));
         generator.addProvider(includeServer, new PhaseLootTableProvider(packOutput, lookupProvider));
+        generator.addProvider(includeServer, new PhaseWorldgenProvider(packOutput, lookupProvider));
     }
 }

@@ -27,7 +27,9 @@ public class LiquidTimeAmbientSound extends AbstractTickableSoundInstance {
         this.volume = 0.0f;
     }
 
-    /** Without this, the sound engine would refuse to start a sound whose volume is exactly 0. */
+    /**
+     * Without this, the sound engine would refuse to start a sound whose volume is exactly 0.
+     */
     @Override
     public boolean canStartSilent() {
         return true;
